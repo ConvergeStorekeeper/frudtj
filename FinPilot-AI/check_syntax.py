@@ -1,0 +1,20 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+from pathlib import Path
+
+html = (Path(__file__).resolve().parent / "frontend" / "dist" / "index.html").read_text(encoding="utf-8")
+marker = '<script type="text/babel"'
+start = html.find(marker)
+end = html.rfind("</script>")
+script = html[start + len(marker):end]
+
+print("Script length:", len(script))
+oc = script.count("{")
+cc = script.count("}")
+op = script.count("(")
+cp = script.count(")")
+ob = script.count("[")
+cb = script.count("]")
+
+print(f"Braces ({{}}): {oc} vs {cc} (diff: {oc - cc})")
+print(f"Parens (()): {op} vs {cp} (diff: {op - cp})")
+print(f"Brackets ([]): {ob} vs {cb} (diff: {ob - cb})")
